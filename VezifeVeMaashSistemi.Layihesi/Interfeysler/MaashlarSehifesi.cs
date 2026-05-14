@@ -165,13 +165,13 @@ namespace VezifeVeMaashSistemi.Layihesi.Interfeysler
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-            int id = int.Parse(textBox2.Text);
+            int employee_id = int.Parse(textBox2.Text);
             SqlConnection connection = new SqlConnection("Data Source =  DESKTOP-M7SEBP4\\SQLEXPRESS;initial Catalog = vezifemaashsistemilayihe; integrated security = true");
             connection.Open();
-            string query = "SELECT * FROM salaries WHERE id= @id";
+            string query = "SELECT * FROM salaries WHERE employee_id= @employee_id";
 
             SqlDataAdapter da = new SqlDataAdapter(query, connection);
-            da.SelectCommand.Parameters.AddWithValue("@id", id);
+            da.SelectCommand.Parameters.AddWithValue("@employee_id", employee_id);
 
             DataTable dt = new DataTable();
             da.Fill(dt);
